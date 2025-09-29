@@ -1,0 +1,47 @@
+<!-- templates/base.html -->
+<nav>
+  {% if user.is_authenticated %}
+    Welcome, {{ user.username }} |
+    <a href="{% url 'logout' %}">Logout</a>
+  {% else %}
+    <a href="{% url 'login' %}">Login</a>
+  {% endif %}
+</nav>
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>BloodConnect Portal</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Bootstrap CSS CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+    <div class="container text-center mt-5">
+       <h1 class="mb-4 fw-bold text-danger display-4">
+    ❤️ Welcome to <span class="text-uppercase">BloodConnect</span> 🩸
+</h1>
+
+        <!-- ✅ Add Image -->
+        <img src="{% static 'portal/images/bloodimg.jpg' %}" alt="Blood Donation" class="img-fluid rounded mb-4 shadow-lg" style="max-height: 350px;">
+
+
+        <!-- Buttons -->
+        <div class="d-grid gap-3 d-sm-flex justify-content-center">
+            <a href="{% url 'register' %}" class="btn btn-danger btn-lg rounded-pill px-5">
+                ❤️ Register as Donor
+            </a>
+            <a href="{% url 'request' %}" class="btn btn-primary btn-lg rounded-pill px-5">
+                🩸 Request Blood
+            </a>
+        </div>
+    </div>
+
+</body>
+</html>
+
+

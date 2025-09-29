@@ -1,0 +1,17 @@
+<h2>Available Donors</h2>
+<table>
+    <tr>
+        <th>Name</th>
+        <th>Blood Group</th>
+        <th>Phone</th>
+        <th>Details</th>
+    </tr>
+    {% for donor in donors %}
+    <tr>
+        <td>{{ donor.name }}</td>
+        <td>{{ donor.blood_group }}</td>
+        <td>{{ donor.phone }}</td>
+        <td><a href="{% url 'donor_detail' donor.id %}">View</a></td>
+    </tr>
+    {% endfor %}
+</table>
